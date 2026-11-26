@@ -99,10 +99,181 @@ button{
 .btn-group button:hover {
   background-color: #3e8e41;
 }
+
+:root {
+  --page-black: #111111;
+  --page-gray: #34363a;
+  --page-yellow: #f5c518;
+  --page-border: #e2e4e8;
+}
+
+body#top {
+  min-height: 100vh;
+  padding: 0 28px 48px;
+  background: #f4f5f7;
+  color: #202124;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body#top::before { display: none; }
+
+.page-header {
+  width: calc(100% + 56px);
+  min-height: 122px;
+  margin: 0 -28px 32px;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 4px solid var(--page-yellow);
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(20,20,20,.08);
+}
+
+.page-header img {
+  width: 86px;
+  height: 86px;
+  margin: 0;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: var(--page-black);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  text-align: left;
+}
+
+.page-header span {
+  display: block;
+  margin-top: 7px;
+  color: #70737a;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.main-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 16px;
+  column-gap: 16px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--page-border);
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(20,20,20,.07);
+}
+
+.card:hover { transform: none; }
+
+.inside {
+  width: auto;
+  min-height: 126px;
+  padding: 18px;
+  gap: 14px;
+  justify-content: flex-start;
+}
+
+.inside img {
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  border: 2px solid #ededee;
+  object-fit: cover;
+}
+
+.content {
+  min-width: 0;
+  margin: 0;
+  color: var(--page-gray);
+}
+
+.content h4 {
+  margin-bottom: 5px;
+  color: var(--page-black);
+  line-height: 1.25;
+}
+
+.content p { margin: 3px 0; }
+
+.main-container button.button1 {
+  position: static;
+  margin-top: 8px;
+  padding: 8px 13px;
+  border: 1px solid var(--page-black);
+  border-radius: 5px;
+  background: var(--page-black);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.main-container button.button1:hover {
+  border-color: var(--page-yellow);
+  background: var(--page-yellow);
+  color: var(--page-black);
+  transform: none;
+}
+
+.home-link {
+  position: absolute;
+  top: 137px;
+  right: 28px;
+  z-index: 20;
+  background: var(--page-black);
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(17,17,17,.18);
+}
+
+dialog {
+  max-height: 82vh;
+  overflow: auto;
+  border: 1px solid var(--page-border);
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(17,17,17,.28);
+}
+
+dialog table {
+  width: 100%;
+  max-width: none;
+  border: 1px solid var(--page-border);
+  border-collapse: collapse;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .main-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  body#top { padding: 0 12px 32px; }
+  .page-header {
+    width: calc(100% + 24px);
+    min-height: 104px;
+    margin: 0 -12px 18px;
+    padding: 14px 12px;
+  }
+  .page-header img { width: 72px; height: 72px; }
+  .main-container { grid-template-columns: 1fr; }
+  .home-link { top: 116px; right: 12px; }
+}
 </style>
-<a class="home-link" href="Primary School_index.html" style="font-weight: bold">Back to main page</a>
-<h1 style="text-align:center" >Teaching Staff Timetables</h1>
 <body id="top">
+<header class="page-header">
+  <img src="images/AGS LOGO.jpg" alt="Accra Grammar School crest"/>
+  <h1>Teaching Staff Timetables<span>Accra Grammar School</span></h1>
+</header>
+<a class="home-link" href="Primary School_index.html" style="font-weight: bold">Back to main page</a>
 <main class="main-container">
 <div class="card">
 <div class="inside">

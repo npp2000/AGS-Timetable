@@ -1,60 +1,311 @@
 <html lang="en-US" xml:lang="en-US" xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<link href="custom.css" rel="stylesheet" type="text/css"/>
 <title>Accra Grammar School</title>
 <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link href="style.css" rel="stylesheet"/>
 <style>
+    :root {
+        --ink: #202124;
+        --black: #111111;
+        --deep-gray: #34363a;
+        --yellow: #f5c518;
+        --yellow-light: #fff9df;
+        --white: #ffffff;
+        --border: #e2e4e8;
+        --muted: #6b6f76;
+    }
 
- /* Make link fill the entire cell and look like a button */
+    * { box-sizing: border-box; }
+
+    body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        background:
+            linear-gradient(135deg, rgba(245,197,24,0.08), transparent 28%),
+            #f4f5f7;
+        color: var(--ink);
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .site-header {
+        background: var(--white);
+        border-bottom: 4px solid var(--yellow);
+        box-shadow: 0 4px 18px rgba(20, 20, 20, 0.08);
+    }
+
+    .header-inner {
+        max-width: 1180px;
+        min-height: 122px;
+        margin: 0 auto;
+        padding: 18px 28px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .school-logo {
+        width: 86px;
+        height: 86px;
+        margin: 0;
+        border-radius: 50%;
+        object-fit: contain;
+        flex: 0 0 auto;
+    }
+
+    .school-name {
+        margin: 0;
+        color: var(--black);
+        font-size: clamp(1.45rem, 3vw, 2.15rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        text-align: left;
+    }
+
+    .school-tagline {
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .page-shell {
+        max-width: 1180px;
+        margin: 34px auto 48px;
+        padding: 0 28px;
+    }
+
+    .intro {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 18px;
+    }
+
+    .intro h1 {
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(1.55rem, 3vw, 2.25rem);
+        line-height: 1.15;
+        text-align: left;
+    }
+
+    .intro p {
+        margin: 7px 0 0;
+        color: var(--muted);
+    }
+
+    .accent-label {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 6px 10px;
+        border-radius: 3px;
+        background: var(--yellow);
+        color: var(--black);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .table-card {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--white);
+        box-shadow: 0 10px 30px rgba(20, 20, 20, 0.08);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        border: none;
+        color: var(--ink);
+        box-shadow: none;
+    }
+
+    thead tr:first-child td {
+        background: var(--deep-gray);
+        color: var(--white);
+        font-size: 1.05rem;
+        letter-spacing: 0.01em;
+    }
+
+    thead tr:first-child th {
+        background: var(--deep-gray);
+        color: var(--yellow);
+        font-size: 1.05rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    th, td {
+        border: none;
+        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody th {
+        width: 25%;
+        background: #f7f7f8;
+        color: var(--deep-gray);
+        font-size: 0.9rem;
+        text-align: left;
+    }
+
+    th {
+        padding: 13px 16px;
+        background: var(--deep-gray);
+        color: var(--white);
+    }
+
+    td {
+        height: 62px;
+        padding: 8px;
+        background: var(--white);
+        color: var(--muted);
+    }
+
+    tbody tr:hover, tbody tr:hover td, tbody tr:hover th {
+        background: inherit;
+    }
+
     td a {
-        display: block; /* Fill the cell */
-        padding: 12px;
-        background-color: #007BFF; /* Bootstrap blue */
-        color: white;
+        display: flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--black);
+        border-radius: 6px;
+        background: var(--black);
+        color: var(--white);
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
         text-decoration: none;
-        font-weight: bold;
-        border-radius: 4px;
-        transition: background-color 0.3s ease;
+        text-transform: uppercase;
+        transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
     }
 
-    /* Hover effect */
-    td a:hover {
-        background-color: #0056b3;
+    td a:hover,
+    td a:focus-visible {
+        border-color: var(--yellow);
+        background: var(--yellow);
+        color: var(--black);
+        transform: translateY(-1px);
     }
 
-    /* Active (click) effect */
-    td a:active {
-        background-color: #003f7f;
+    td a:focus-visible {
+        outline: 3px solid rgba(245, 197, 24, 0.38);
+        outline-offset: 2px;
     }
-}
 
-h1 {
-  font-size:1.6em; 
-  font-weight: 300;
-  line-height:1em;
-  text-align: center;
-  color: #0d1b2a;
-}
+    tr.foot td {
+        height: auto;
+        padding: 11px 16px;
+        background: var(--yellow-light);
+        color: var(--muted);
+        font-size: 0.78rem;
+        text-align: right;
+    }
 
+    .resource-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 14px;
+    }
 
+    .resource-links a {
+        display: flex;
+        min-height: 56px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--deep-gray);
+        font-size: 0.88rem;
+        font-weight: 750;
+        text-align: center;
+        text-decoration: none;
+        box-shadow: 0 3px 10px rgba(20,20,20,0.04);
+        transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .resource-links a:hover,
+    .resource-links a:focus-visible {
+        border-color: var(--yellow);
+        transform: translateY(-2px);
+    }
+
+    .resource-links a:focus-visible {
+        outline: 3px solid rgba(245, 197, 24, 0.38);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 760px) {
+        .header-inner {
+            min-height: 104px;
+            padding: 14px 18px;
+        }
+
+        .school-logo {
+            width: 72px;
+            height: 72px;
+        }
+
+        .page-shell {
+            margin-top: 22px;
+            padding: 0 12px;
+        }
+
+        .intro { align-items: start; }
+
+        .table-card { overflow-x: auto; }
+
+        table { display: table; min-width: 760px; }
+        thead { display: table-header-group; }
+        tbody { display: table-row-group; }
+        tr { display: table-row; }
+        th, td { display: table-cell; }
+
+        tbody th { width: 190px; }
+
+        .resource-links { grid-template-columns: 1fr; }
+    }
 </style>
-<link href="style.css" rel="stylesheet"/> 
-<style>
-/* Table headers */
-th {
-    color: #FFFFCC;
-    padding: 12px;
-    text-align: left;
-    font-weight: 600;
-    background:#676f81
-   /* background: rgb(214,109,117); 
-    background: linear-gradient(87deg, rgba(214,109,117,1) 0%, rgba(226,149,135,1) 100%); */
-}
-</style>
-
 </head>
 <body id="top">
-
+<header class="site-header">
+  <div class="header-inner">
+    <img class="school-logo" src="images/AGS LOGO.jpg" alt="Accra Grammar School crest"/>
+    <div>
+      <p class="school-name">Accra Grammar School</p>
+      <p class="school-tagline">Timetable Portal</p>
+    </div>
+  </div>
+</header>
+<main class="page-shell">
+  <section class="intro" aria-labelledby="page-title">
+    <div>
+      <span class="accent-label">Academic Schedule</span>
+      <h1 id="page-title">Timetable Dashboard</h1>
+      <p>Choose a timetable category and preferred layout.</p>
+    </div>
+  </section>
+  <section class="table-card" aria-label="Timetable options">
 <table border="1">
 <thead>
 
@@ -117,10 +368,15 @@ th {
 <tr class="foot"><td></td><td class="subject 0" colspan="4">Timetable generated with FET 7.12.0 on 11/10/26 12:20 PM</td></tr>
 </tbody>
 </table>
-<p>
-<a href="Primary School_soft_conflicts.txt">View the soft conflicts list.</a><br/>
-      View statistics:       <a href="Primary School_students_statistics.html">students</a>, <a href="Primary School_teachers_statistics.html">teachers</a>.<br/>
-      View XML: <a href="Primary School_subgroups.xml">subgroups</a>, <a href="Primary School_teachers.xml">teachers</a>, <a href="Primary School_activities.xml">activities</a>.
-</p>
+</section>
+<nav class="resource-links" aria-label="Additional timetable resources">
+  <a href="Primary School_soft_conflicts.txt">View soft conflicts</a>
+  <a href="Primary School_students_statistics.html">Student statistics</a>
+  <a href="Primary School_teachers_statistics.html">Teacher statistics</a>
+  <a href="Primary School_subgroups.xml">Subgroups XML</a>
+  <a href="Primary School_teachers.xml">Teachers XML</a>
+  <a href="Primary School_activities.xml">Activities XML</a>
+</nav>
+</main>
 </body>
 </html>
