@@ -1507,3 +1507,247 @@ body:not(:has(.school-logo)):not(:has(.page-header)) a.home-link:focus-visible {
 .subject.vp { background-color: rgb(203,180,251); font-weight: 500; padding: 6px; border-radius: 4px; }
 .subject.world { background-color: rgb(182,205,180); font-weight: 500; padding: 6px; border-radius: 4px; }
 .subject.view { background-color: rgb(178,159,164); font-weight: 500; padding: 6px; border-radius: 4px; }
+
+/* Shared school theme for generated timetable, statistics, and subject pages */
+body:not(:has(.school-logo)):not(:has(.page-header)) {
+  --page-ink: #202124;
+  --page-black: #111111;
+  --page-gray: #34363a;
+  --page-muted: #5f6368;
+  --page-gold: #c69b20;
+  --page-gold-bright: #f5c518;
+  --page-gold-light: #fff9df;
+  --page-border: #ded8c4;
+  margin: 0 !important;
+  padding: 122px 20px 40px !important;
+  overflow-x: auto;
+  background:
+    linear-gradient(135deg, rgba(245,197,24,.07), transparent 28%),
+    #f4f5f7 !important;
+  color: var(--page-ink) !important;
+  font-family: "Segoe UI", Arial, sans-serif !important;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) h1,
+body:not(:has(.school-logo)):not(:has(.page-header)) h2,
+body:not(:has(.school-logo)):not(:has(.page-header)) h3,
+body:not(:has(.school-logo)):not(:has(.page-header)) h4 {
+  color: var(--page-ink);
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) > h1 {
+  width: min(1180px, 100%);
+  margin: 38px auto 18px;
+  padding: 0 0 10px;
+  border-bottom: 3px solid var(--page-gold);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 800;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) > table:first-of-type {
+  margin-top: 30px;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .main-container {
+  width: min(1180px, 100%);
+  margin: 24px auto 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .card {
+  overflow: hidden;
+  border: 1px solid var(--page-border);
+  border-top: 3px solid var(--page-gold);
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(20,20,20,.07);
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .inside {
+  width: auto;
+  min-height: 126px;
+  padding: 16px;
+  gap: 14px;
+  justify-content: flex-start;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .inside img {
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  border: 2px solid #ededee;
+  object-fit: cover;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .content {
+  min-width: 0;
+  margin: 0;
+  color: var(--page-muted);
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .content h4 {
+  margin-bottom: 5px;
+  padding-left: 8px;
+  border-left: 4px solid var(--page-gold);
+  color: var(--page-black);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .content p {
+  margin: 3px 0;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .content a,
+body:not(:has(.school-logo)):not(:has(.page-header)) p.back a {
+  color: #765b00;
+  font-weight: 700;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .content a:hover,
+body:not(:has(.school-logo)):not(:has(.page-header)) .content a:focus-visible,
+body:not(:has(.school-logo)):not(:has(.page-header)) p.back a:hover,
+body:not(:has(.school-logo)):not(:has(.page-header)) p.back a:focus-visible {
+  color: var(--page-black);
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) a.buttontop {
+  display: inline-block;
+  margin: 10px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--page-black);
+  border-radius: 5px;
+  background: var(--page-black);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) a.buttontop:hover,
+body:not(:has(.school-logo)):not(:has(.page-header)) a.buttontop:focus-visible {
+  border-color: var(--page-gold);
+  background: var(--page-gold-bright);
+  color: var(--page-black);
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .caption-name,
+body:not(:has(.school-logo)):not(:has(.page-header)) .caption-text {
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border: 1px solid var(--page-gray);
+  border-bottom: 3px solid var(--page-gold);
+  background: var(--page-gray);
+  color: var(--page-gold-bright);
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) table:not(#table1) {
+  border: 3px solid var(--page-gold) !important;
+  border-collapse: collapse;
+  background: #fff;
+  color: var(--page-ink);
+  box-shadow: 0 8px 24px rgba(20,20,20,.07);
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) th,
+body:not(:has(.school-logo)):not(:has(.page-header)) td {
+  border: 2px solid var(--page-gold) !important;
+  color: var(--page-ink);
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) th {
+  background: #f1f1f2;
+  color: var(--page-gray);
+  font-weight: 750;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) thead th,
+body:not(:has(.school-logo)):not(:has(.page-header)) th.xAxis,
+body:not(:has(.school-logo)):not(:has(.page-header)) th.yAxis,
+body:not(:has(.school-logo)):not(:has(.page-header)) th.daySeparator {
+  background: var(--page-gray) !important;
+  color: var(--page-gold-bright) !important;
+  font-weight: 800;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) tbody th.yAxis {
+  text-align: center;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) td {
+  background: #fff;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) td.daySeparator,
+body:not(:has(.school-logo)):not(:has(.page-header)) tr.daySeparator {
+  background: var(--page-gold-light) !important;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) table caption {
+  padding: 12px 16px;
+  border-bottom: 3px solid var(--page-gold);
+  background: var(--page-gray);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) table.detailed {
+  background: transparent;
+  box-shadow: none;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) tr.foot td,
+body:not(:has(.school-logo)):not(:has(.page-header)) tr.foot {
+  background: var(--page-gold-light) !important;
+  color: var(--page-muted) !important;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) p.back {
+  margin: 14px auto !important;
+  text-align: right;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .panel,
+body:not(:has(.school-logo)):not(:has(.page-header)) section.panel {
+  border: 1px solid var(--page-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(20,20,20,.05);
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) summary {
+  color: var(--page-gray);
+  font-weight: 800;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) .tree a {
+  color: #765b00;
+  font-weight: 650;
+}
+
+body:not(:has(.school-logo)):not(:has(.page-header)) :focus-visible {
+  outline: 3px solid rgba(198,155,32,.55);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  body:not(:has(.school-logo)):not(:has(.page-header)) .main-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  body:not(:has(.school-logo)):not(:has(.page-header)) {
+    padding: 104px 12px 32px !important;
+  }
+
+  body:not(:has(.school-logo)):not(:has(.page-header)) .main-container {
+    grid-template-columns: 1fr;
+  }
+}
